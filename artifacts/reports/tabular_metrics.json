@@ -1,0 +1,48 @@
+{
+  "regression": {
+    "Baseline (Ridge)": {
+      "rmse": 3.317,
+      "mae": 2.5475,
+      "r2": 0.9497,
+      "mape_pct": 8.37
+    },
+    "Random Forest": {
+      "rmse": 3.1137,
+      "mae": 2.3949,
+      "r2": 0.9557,
+      "mape_pct": 7.9
+    },
+    "XGBoost": {
+      "rmse": 2.9189,
+      "mae": 2.2626,
+      "r2": 0.961,
+      "mape_pct": 7.41
+    }
+  },
+  "classification": {
+    "Baseline (Logistic)": {
+      "roc_auc": 0.9726,
+      "f1": 0.8505,
+      "precision": 0.8588,
+      "recall": 0.8423,
+      "accuracy": 0.9166,
+      "log_loss": 0.1891
+    },
+    "Random Forest": {
+      "roc_auc": 0.9709,
+      "f1": 0.8494,
+      "precision": 0.8619,
+      "recall": 0.8373,
+      "accuracy": 0.9165,
+      "log_loss": 0.2004
+    },
+    "XGBoost": {
+      "roc_auc": 0.9732,
+      "f1": 0.8478,
+      "precision": 0.8615,
+      "recall": 0.8345,
+      "accuracy": 0.9157,
+      "log_loss": 0.1872
+    }
+  }
+}

@@ -1,0 +1,40 @@
+name: TrafficFlow CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install --no-deps -e .
+
+      - name: Run unit & temporal-leakage tests
+        run: |
+          pytest -v
+
+      - name: Smoke-test end-to-end training & SHAP pipeline
+        run: |
+          python -m trafficflow.pipeline --days 10 --lstm-epochs 3 --regenerate
+
+      - name: Validate FastAPI & Streamlit import health
+        run: |
+          python -c "from trafficflow.api.main import app; assert app.title"
+          python -c "import py_compile; py_compile.compile('app/streamlit_app.py', doraise=True)"
+          python -c "import py_compile; py_compile.compile('airflow/dags/trafficflow_pipeline_dag.py', doraise=True)"
